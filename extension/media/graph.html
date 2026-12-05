@@ -9,6 +9,7 @@
                    script-src ${cspSource};
                    font-src ${cspSource};">
     <title>l0-memory graph</title>
+    <!-- slopless-disable-next-line VBC-944 -- ${cssUri} is replaced by the extension with webview.asWebviewUri, not user input -->
     <link rel="stylesheet" href="${cssUri}" />
   </head>
   <body>

@@ -1003,6 +1003,7 @@ func (s *Store) SearchExpanded(ctx context.Context, scope, query string, limit i
 		ids[i] = h.ID
 		placeholders[i] = "?"
 	}
+	// slopless-disable-next-line VBC-004 -- only joins literal ? placeholders; the ids are bound as arguments
 	q := `SELECT id, value FROM memories WHERE id IN (` + strings.Join(placeholders, ",") + `)`
 	rows, err := s.db.QueryContext(ctx, q, ids...)
 	if err != nil {
