@@ -20,6 +20,7 @@ jobs:
             echo "::error::tag $GITHUB_REF_NAME does not match extension/package.json version $have"
             exit 1
           fi
+      - run: node scripts/sync-citation.mjs --check
 
   build-binaries:
     name: ${{ matrix.target }}

@@ -6,7 +6,7 @@ VERSION    ?= $(shell sed -n 's/^  "version": *"\([^"]*\)".*/\1/p' extension/pac
 LDFLAGS    := -s -w -X main.Version=$(VERSION)
 INSTALL_BIN := $(HOME)/.local/bin/ltm
 
-.PHONY: help build test vet server-bin extension-bins extension-compile vsix clean install install-mcp install-mcp-desktop install-claude
+.PHONY: help build test vet server-bin extension-bins extension-compile vsix citation clean install install-mcp install-mcp-desktop install-claude
 
 help:
 	@echo "Targets:"
@@ -16,6 +16,7 @@ help:
 	@echo "  extension-bins    — cross-compile ltm into extension/bin/<os>-<arch>/"
 	@echo "  extension-compile — tsc compile of the extension"
 	@echo "  vsix              — package the extension (.vsix)"
+	@echo "  citation          — move CITATION.cff to the version in extension/package.json"
 	@echo "  install           — build + copy binary to $(INSTALL_BIN) + codesign"
 	@echo "  install-mcp       — register the installed ltm with Claude Code (depends on install)"
 	@echo "  install-mcp-desktop — register the installed ltm with Claude Desktop (depends on install)"
@@ -46,6 +47,9 @@ extension-compile:
 
 vsix: extension-bins extension-compile
 	cd extension && rm -f *.vsix && npx --yes @vscode/vsce package
+
+citation:
+	node scripts/sync-citation.mjs
 
 install: build
 	@# Iterative re-deploy target. Copies server/ltm over the user's

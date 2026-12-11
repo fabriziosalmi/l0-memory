@@ -42,6 +42,13 @@ Open `extension/` in VSCode and press `F5` to launch the Extension Development H
      you change `extension/` or the build script).
 4. No new dependencies without a clear reason.
 
+## Releases (maintainers)
+
+1. Set the version in `extension/package.json` and write its `CHANGELOG.md` section.
+2. Run `make citation`, which moves `CITATION.cff` to that version and day. CI and
+   the release workflow fail when it was not run.
+3. Merge, then push the `vX.Y.Z` tag.
+
 ## Code style
 
 - Go: standard `gofmt`. No frameworks; stdlib + `modernc.org/sqlite` only.
