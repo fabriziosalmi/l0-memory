@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+type: software
+message: "If you use l0-memory in research, benchmarks, or production documentation, please cite it as below."
+title: "l0-memory"
+abstract: "Minimal long-term memory for AI assistants: Go MCP server + SQLite + VSCode extension"
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/l0-memory"
+url: "https://github.com/fabriziosalmi/l0-memory"
+license: "MIT"
+version: "0.9.2"
+date-released: "2026-10-14"
+keywords:
+  - "ai-assistant"
+  - "mcp"
+  - "memory"
+  - "sqlite"
+  - "golang"
+  - "llm"
+  - "mcp-server"
+  - "vscode-extension"
+  - "go"
+  - "artificial-intelligence"
+  - "developer-tools"
+  - "open-source"
