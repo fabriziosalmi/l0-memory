@@ -75,6 +75,11 @@ jobs:
           cache-dependency-path: extension/package-lock.json
       - run: npm ci
       - run: npm run compile
+      - name: CITATION.cff names the current release
+        working-directory: .
+        run: |
+          node scripts/sync-citation.mjs --check
+          node --test scripts/sync-citation.test.mjs
       - name: Lint package.json
         run: |
           node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"
