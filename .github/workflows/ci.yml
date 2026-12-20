@@ -20,7 +20,7 @@ jobs:
         # runner image change here first, while release.yml stays pinned.
         # Its job name is also a required status check on main.
         os: [ubuntu-latest, macos-latest, windows-latest]
-        go: ['1.22.x', '1.23.x']
+        go: ['1.22.x', '1.23.x', '1.27.x']
         # Go 1.22's darwin linker emits test binaries without an LC_UUID load
         # command, which the dyld on current `macos-latest` images aborts
         # (`signal: abort trap` before any test runs). Go 1.23+ is fine. The
