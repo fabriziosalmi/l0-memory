@@ -385,7 +385,7 @@ make vsix         # full extension build, including cross-compiled binaries
 make clean
 ```
 
-CI runs the same checks on Linux/macOS/Windows × Go 1.22 and 1.23, plus
+CI runs the same checks on Linux/macOS/Windows × Go 1.22, 1.23 and 1.27, plus
 the extension compile on Node 20 and 22. The release workflow is
 tag-driven (`v*`); it cross-compiles the five platform binaries with
 ad-hoc codesign on the macOS targets, packages the extension with
